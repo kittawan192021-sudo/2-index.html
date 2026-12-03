@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบบัญชี ตั้งหวังเจ๊ง ทุกอย่าง20</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#222;--mu:#666;--bd:#ddd;--ac:#0f766e;--rd:#b91c1c;--hl:#eef6f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17191a;--card:#222527;--tx:#eee;--mu:#9aa;--bd:#3a3f42;--ac:#2dd4bf;--rd:#f87171;--hl:#1d2b2a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17191a;--card:#222527;--tx:#eee;--mu:#9aa;--bd:#3a3f42;--ac:#2dd4bf;--rd:#f87171;--hl:#1d2b2a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Sarabun,sans-serif;padding:12px;max-width:960px;margin:auto}
+h1{font-size:19px;margin:4px 0}h2{font-size:16px;margin:14px 0 6px}
+.sub{color:var(--mu);font-size:13px;margin-bottom:8px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 11px;border-radius:16px;font:inherit;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin:10px 0}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+label{font-size:12px;color:var(--mu);display:block}
+input,select{width:100%;padding:7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);font:inherit}
+.b{background:var(--ac);color:#fff;border:0;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer;margin-top:8px}
+.b.s{background:none;color:var(--rd);border:1px solid var(--bd);padding:2px 7px;margin:0}
+.w{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:5px 7px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+th{background:var(--hl);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+tr.t td{font-weight:600;background:var(--hl)}
+.al{padding:10px;border-radius:8px;margin:8px 0;font-weight:600}
+.ok{background:var(--hl);color:var(--ac)}.bad{background:#fee2e2;color:#b91c1c}
+@media (prefers-color-scheme:dark){.bad{background:#451a1a;color:#fca5a5}}
+</style></head><body>
+<h1>ร้านตั้งหวังเจ๊ง ทุกอย่าง20</h1>
+<div class="sub">ระบบบัญชีสมุดรายวันเฉพาะ · กิจการซื้อมาขายไป · ไม่มี VAT · ผ่านรายการอัตโนมัติ</div>
+<nav id="nav"></nav><div id="m"></div>
+<datalist id="pl"></datalist>
+<script>
+const A={1100:'เงินสด',1200:'ลูกหนี้การค้า',1500:'อุปกรณ์สำนักงาน',2100:'เจ้าหนี้การค้า',3100:'ทุน-ตั้งหวังเจ๊ง',3200:'ถอนใช้ส่วนตัว',4100:'ขายสินค้า',4200:'รับคืนสินค้า',5100:'ซื้อสินค้า',5200:'ส่งคืนสินค้า',5300:'ค่าสาธารณูปโภค'};
+const T=[['p','สมุดรายวันซื้อ'],['s','สมุดรายวันขาย'],['r','สมุดรายวันรับเงิน'],['c','สมุดรายวันจ่ายเงิน'],['g','สมุดรายวันทั่วไป'],['gl','แยกประเภททั่วไป'],['sl','แยกประเภทย่อย'],['tb','งบทดลอง']];
+const BK={p:'ซื้อ',s:'ขาย',r:'รับเงิน',c:'จ่ายเงิน',g:'ทั่วไป'};
+const RT={sale:['เงินสดขายสินค้า',4100],ar:['รับชำระจากลูกหนี้',1200],inv:['เจ้าของลงทุน',3100],oth:['อื่นๆ (เลือกบัญชี)',0]};
+const CT={buy:['ซื้อสินค้าเงินสด',5100],ap:['จ่ายชำระเจ้าหนี้',2100],draw:['ถอนใช้ส่วนตัว',3200],asset:['ซื้อสินทรัพย์ (โต๊ะ เก้าอี้)',1500],exp:['จ่ายค่าสาธารณูปโภค',5300],oth:['อื่นๆ (เลือกบัญชี)',0]};
+let S={e:[],n:1},tab='p';
+const $=id=>document.getElementById(id),V=id=>$(id).value;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fm=x=>x?x.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+const fd=d=>{const[y,m,k]=d.split('-');return k+'/'+m+'/'+(+y+543)};
+const opt=(o,sel)=>Object.entries(o).map(([k,v])=>`<option value="${k}">${Array.isArray(v)?v[0]:k+' '+v}</option>`).join('');
+const accOpt=Object.entries(A).map(([k,v])=>`<option value="${k}">${k} ${v}</option>`).join('');
+function save(){try{localStorage.setItem('acc1',JSON.stringify(S))}catch(x){}}
+function load(){try{const d=localStorage.getItem('acc1');if(d){S=JSON.parse(d);return}}catch(x){}sample()}
+function add(book,date,desc,lines){S.e.push({id:S.n++,book,date,desc,lines});save()}
+function sample(){S={e:[],n:1};
+const y='2026-12-',d=n=>y+String(n).padStart(2,'0');
+const R=(n,t,p,a,x)=>add('r',d(n),x,[{a:1100,dr:a},{a:RT[t][1],cr:a,p}]);
+const C=(n,t,p,a,x)=>add('c',d(n),x,[{a:CT[t][1],dr:a,p},{a:1100,cr:a}]);
+R(1,'inv','',500000,'นำเงินสดมาลงทุน');
+C(2,'buy','',20000,'ซื้อสินค้าเงินสด จากร้านกวางสุขสันต์');
+R(5,'sale','',300,'ขายสินค้าได้รับเงินสด');
+add('s',d(6),'ขายเชื่อให้ คุณดาว',[{a:1200,dr:1000,p:'คุณดาว'},{a:4100,cr:1000}]);
+add('p',d(7),'ซื้อเชื่อจาก บริษัท ดวงสมร จำกัด',[{a:5100,dr:3700},{a:2100,cr:3700,p:'บริษัท ดวงสมร จำกัด'}]);
+add('g',d(9),'ส่งคืนสินค้าให้ บริษัท ดวงสมร จำกัด',[{a:2100,dr:700,p:'บริษัท ดวงสมร จำกัด'},{a:5200,cr:700}]);
+R(10,'ar','คุณดาว',1000,'รับชำระจาก คุณดาว');
+C(11,'draw','',1200,'ถอนใช้ส่วนตัว');
+C(13,'asset','',500,'ซื้อโต๊ะ เก้าอี้ เป็นเงินสด');
+[[14,100],[17,60],[21,650],[25,120],[28,200]].forEach(([n,a])=>R(n,'sale','',a,'ขายสินค้าเป็นเงินสด'));
+C(27,'ap','บริษัท ดวงสมร จำกัด',3000,'จ่ายชำระหนี้ บริษัท ดวงสมร จำกัด');
+C(30,'exp','',1500,'จ่ายค่าสาธารณูปโภค');save()}
+const sorted=()=>[...S.e].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.id-b.id);
+function parties(){const s=new Set();S.e.forEach(e=>e.lines.forEach(l=>l.p&&s.add(l.p)));$('pl').innerHTML=[...s].map(x=>`<option value="${esc(x)}">`).join('')}
+function nav(){$('nav').innerHTML=T.map(([k,v])=>`<button class="${k==tab?'on':''}" onclick="tab='${k}';draw()">${v}</button>`).join('')}
+function form(b){
+const dt=`<div><label>วันที่</label><input type="date" id="d" value="2026-12-31"></div>`,
+pt=l=>`<div><label>${l}</label><input id="p" list="pl"></div>`,
+ds=`<div><label>คำอธิบายรายการ</label><input id="x"></div>`,am=`<div><label>จำนวนเงิน (บาท)</label><input id="a" type="number" step="0.01" min="0"></div>`;
+if(b=='p')return dt+pt('เจ้าหนี้ (ผู้ขาย)')+ds+am;
+if(b=='s')return dt+pt('ลูกหนี้ (ลูกค้า)')+ds+am;
+const tp=b=='r'?RT:CT;
+if(b=='r'||b=='c')return dt+`<div><label>ประเภทรายการ</label><input type="hidden"><select id="t" onchange="$('ao').style.display=this.value=='oth'?'block':'none'">${opt(tp)}</select></div><div id="ao" style="display:none"><label>บัญชี</label><select id="o">${accOpt}</select></div>`+pt(b=='r'?'ชื่อลูกหนี้ (ถ้ารับชำระหนี้)':'ชื่อเจ้าหนี้ (ถ้าชำระหนี้)')+ds+am;
+let r='';for(let i=0;i<4;i++)r+=`<div><label>บัญชี ${i+1}</label><select id="ga${i}"><option value="">-</option>${accOpt}</select></div><div><label>ชื่อลูกหนี้/เจ้าหนี้</label><input id="gp${i}" list="pl"></div><div><label>เดบิต</label><input id="gd${i}" type="number" step="0.01" min="0"></div><div><label>เครดิต</label><input id="gc${i}" type="number" step="0.01" min="0"></div>`;
+return dt+ds+`</div><div class="f" style="margin-top:8px">`+r}
+function submit(b){
+const d=V('d'),x=V('x').trim();if(!d)return alert('กรุณาระบุวันที่');
+let L=[];
+if(b=='g'){for(let i=0;i<4;i++){const a=+V('ga'+i),dr=+V('gd'+i)||0,cr=+V('gc'+i)||0,p=V('gp'+i).trim();if(!a&&!dr&&!cr)continue;
+if(!a||(dr&&cr)||(!dr&&!cr))return alert('บรรทัดที่ '+(i+1)+' ไม่ถูกต้อง (ต้องเลือกบัญชีและกรอกเดบิตหรือเครดิตอย่างใดอย่างหนึ่ง)');
+if((a==1200||a==2100)&&!p)return alert('บรรทัดที่ '+(i+1)+' ต้องระบุชื่อลูกหนี้/เจ้าหนี้');
+L.push({a,dr:dr||undefined,cr:cr||undefined,p:p||undefined})}
+const D=L.reduce((s,l)=>s+(l.dr||0),0),C=L.reduce((s,l)=>s+(l.cr||0),0);
+if(!L.length||Math.abs(D-C)>.001)return alert('เดบิต ('+fm(D)+') ไม่เท่ากับเครดิต ('+fm(C)+') ไม่สามารถบันทึกได้')}
+else{const a=+V('a');if(!(a>0))return alert('กรุณาระบุจำนวนเงิน');const p=V('p').trim();
+if(b=='p'||b=='s'){if(!p)return alert('กรุณาระบุชื่อ');
+L=b=='p'?[{a:5100,dr:a},{a:2100,cr:a,p}]:[{a:1200,dr:a,p},{a:4100,cr:a}]}
+else{const t=V('t'),ac=t=='oth'?+V('o'):(b=='r'?RT:CT)[t][1];
+if((ac==1200||ac==2100)&&!p)return alert('กรุณาระบุชื่อลูกหนี้/เจ้าหนี้');
+const pp=(ac==1200||ac==2100)?p:undefined;
+L=b=='r'?[{a:1100,dr:a},{a:ac,cr:a,p:pp}]:[{a:ac,dr:a,p:pp},{a:1100,cr:a}]}}
+add(b,d,x||(BK[b]),L);draw()}
+function del(id){if(confirm('ลบรายการนี้? (ระบบจะปรับบัญชีแยกประเภทให้อัตโนมัติ)')){S.e=S.e.filter(e=>e.id!=id);save();draw()}}
+function book(b){
+const E=sorted().filter(e=>e.book==b);let D=0,C=0,r='';
+E.forEach(e=>e.lines.forEach((l,i)=>{D+=l.dr||0;C+=l.cr||0;
+r+=`<tr><td>${i?'':fd(e.date)}</td><td>${i?'':esc(e.desc)}</td><td style="padding-left:${l.cr?24:7}px">${l.a} ${A[l.a]}${l.p?' ('+esc(l.p)+')':''}</td><td class="n">${fm(l.dr)}</td><td class="n">${fm(l.cr)}</td><td>${i?'':`<button class="b s" onclick="del(${e.id})">ลบ</button>`}</td></tr>`}));
+return `<div class="card"><h2>บันทึกรายการ — สมุดรายวัน${T.find(t=>t[0]==b)[1].slice(8)}</h2><div class="f">${form(b)}</div><button class="b" onclick="submit('${b}')">บันทึกและผ่านรายการ</button></div>
+<div class="card w"><h2>${T.find(t=>t[0]==b)[1]}</h2><table><tr><th>วันที่</th><th>รายการ</th><th>บัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th><th></th></tr>${r||'<tr><td colspan="6">ยังไม่มีรายการ</td></tr>'}<tr class="t"><td colspan="3">รวม</td><td class="n">${fm(D)}</td><td class="n">${fm(C)}</td><td></td></tr></table></div>`}
+function ledger(rows,title){let bal=0,D=0,C=0;
+const r=rows.map(x=>{bal+=(x.dr||0)-(x.cr||0);D+=x.dr||0;C+=x.cr||0;
+return `<tr><td>${fd(x.date)}</td><td>${esc(x.desc)}</td><td>${BK[x.book]}</td><td class="n">${fm(x.dr)}</td><td class="n">${fm(x.cr)}</td><td class="n">${fm(Math.abs(bal))||'0.00'} ${bal>=0?'Dr':'Cr'}</td></tr>`}).join('');
+return `<div class="card w"><h2>${title}</h2><table><tr><th>วันที่</th><th>รายการ</th><th>สมุด</th><th class="n">เดบิต</th><th class="n">เครดิต</th><th class="n">คงเหลือ</th></tr>${r}<tr class="t"><td colspan="3">รวม</td><td class="n">${fm(D)}</td><td class="n">${fm(C)}</td><td class="n">${fm(Math.abs(D-C))||'0.00'} ${D>=C?'Dr':'Cr'}</td></tr></table></div>`}
+const post=(a,party)=>{const o=[];sorted().forEach(e=>e.lines.forEach(l=>{if(l.a==a&&(!party||l.p==party))o.push({...l,date:e.date,desc:e.desc,book:e.book})}));return o};
+function gl(){return Object.keys(A).map(a=>({a,r:post(a)})).filter(x=>x.r.length).map(x=>ledger(x.r,`บัญชี ${x.a} ${A[x.a]}`)).join('')}
+function sl(){let h='';[[1200,'ลูกหนี้'],[2100,'เจ้าหนี้']].forEach(([a,n])=>{
+const ps=[...new Set(post(a).map(x=>x.p))];h+=`<h2>บัญชีแยกประเภทย่อย${n}การค้า</h2>`;
+let tot=0;ps.forEach(p=>{const r=post(a,p);tot+=r.reduce((s,x)=>s+(x.dr||0)-(x.cr||0),0);h+=ledger(r,`${n}: ${esc(p)}`)});
+const c=post(a).reduce((s,x)=>s+(x.dr||0)-(x.cr||0),0);
+h+=`<div class="al ${Math.abs(tot-c)<.005?'ok':'bad'}">ยอดรวมบัญชีย่อย${n} ${fm(Math.abs(tot))||'0.00'} ${Math.abs(tot-c)<.005?'= ยอดบัญชีคุมยอด '+a+' ✓':'≠ บัญชีคุมยอด '+fm(Math.abs(c))+' ✗'}</div>`});return h}
+function tb(){let D=0,C=0,r='';
+Object.keys(A).forEach(a=>{const n=post(a).reduce((s,x)=>s+(x.dr||0)-(x.cr||0),0);if(!post(a).length)return;
+const d=n>0?n:0,c=n<0?-n:0;D+=d;C+=c;r+=`<tr><td>${a}</td><td>${A[a]}</td><td class="n">${fm(d)}</td><td class="n">${fm(c)}</td></tr>`});
+const ok=Math.abs(D-C)<.005;
+return `<div class="card w"><h2>งบทดลอง ณ วันที่ ${fd(sorted().length?sorted().slice(-1)[0].date:'2026-12-31')}</h2>
+<div class="al ${ok?'ok':'bad'}">${ok?'✓ ยอดเดบิตเท่ากับยอดเครดิต':'⚠ แจ้งเตือน: ยอดเดบิตไม่เท่ากับยอดเครดิต ผลต่าง '+fm(Math.abs(D-C))+' บาท กรุณาตรวจสอบรายการ'}</div>
+<table><tr><th>รหัส</th><th>ชื่อบัญชี</th><th class="n">เดบิต</th><th class="n">เครดิต</th></tr>${r}<tr class="t"><td colspan="2">รวม</td><td class="n">${fm(D)}</td><td class="n">${fm(C)}</td></tr></table></div>
+<button class="b" onclick="if(confirm('ล้างข้อมูลทั้งหมดและโหลดข้อมูลตัวอย่าง ธ.ค. 2569?')){sample();draw()}">โหลดข้อมูลตัวอย่าง ธ.ค. 2569</button>
+<button class="b" style="background:var(--rd)" onclick="if(confirm('ล้างข้อมูลทั้งหมด?')){S={e:[],n:1};save();draw()}">ล้างข้อมูลทั้งหมด</button>`}
+function draw(){nav();parties();$('m').innerHTML=tab=='gl'?gl():tab=='sl'?sl():tab=='tb'?tb():book(tab);
+if(tab=='r'||tab=='c'){}}
+load();draw();
+</script></body></html>
